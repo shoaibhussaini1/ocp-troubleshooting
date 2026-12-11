@@ -1,0 +1,237 @@
+# Team playbooks for common OpenShift / kube-prometheus alerts.
+# diagnose_alert shows the entry whose key matches the alertname, next to live evidence.
+# Add our own app alerts here via MR. Keys: meaning, causes, check, fix, runbook (a runbooks/*.md name).
+# Red Hat's own runbooks are linked from each platform alert's `runbook_url` annotation.
+
+# ----------------------------------------------------------------- workloads
+KubePodCrashLooping:
+  meaning: A container keeps restarting (CrashLoopBackOff) for 15m+.
+  causes: [app error on start, missing config/secret value, OOMKilled, liveness probe too aggressive, dependency down]
+  check: ["diagnose_pod on the pod: last exit code + PREVIOUS logs", "get_events for the pod"]
+  fix: ["Fix by root cause; exit 137 -> see OOMKilled runbook; exit 143 + probe failures -> add startupProbe"]
+  runbook: crashloopbackoff
+
+KubePodNotReady:
+  meaning: Pod has been Pending/Unknown or not Ready for 15m+.
+  causes: [unschedulable (resources, taints, affinity), PVC not bound, image pull failure, readiness probe failing]
+  check: ["diagnose_pod: FailedScheduling / FailedMount events", "namespace_health for quota and PVCs"]
+  runbook: pending-pods
+
+KubeContainerWaiting:
+  meaning: A container has been in Waiting state for 1h (ImagePullBackOff, CreateContainerConfigError, ...).
+  check: ["diagnose_pod -> waiting reason and events"]
+  runbook: imagepullbackoff
+
+KubeDeploymentReplicasMismatch:
+  meaning: Deployment has fewer available replicas than desired for 15m+.
+  causes: [pods crashlooping or not ready, pods unschedulable, quota exceeded (ReplicaSet FailedCreate)]
+  check: ["diagnose_workload kind=deployment", "get_events object_name=<deployment>"]
+
+KubeDeploymentRolloutStuck:
+  meaning: Rollout is not progressing (ProgressDeadlineExceeded).
+  causes: [new pods fail readiness, image cannot be pulled, quota blocks new ReplicaSet]
+  check: ["diagnose_workload: Progressing condition + first broken pod"]
+  fix: ["Fix the new version, or roll back in Git/Argo CD (prod: via change process)"]
+
+KubeStatefulSetReplicasMismatch:
+  meaning: StatefulSet has fewer ready replicas than desired.
+  causes: [pod stuck on PVC (zone affinity), ordinal pod crashlooping blocks the next one]
+  check: ["diagnose_workload kind=statefulset", "describe_resource kind=pvc for pending claims"]
+
+KubeStatefulSetUpdateNotRolledOut:
+  meaning: StatefulSet update is stuck (currentRevision != updateRevision).
+  check: ["diagnose_workload kind=statefulset"]
+
+KubeDaemonSetRolloutStuck:
+  meaning: DaemonSet pods not scheduled/ready on all eligible nodes.
+  causes: [node taint not tolerated, pod crashlooping on some nodes, node out of resources]
+  check: ["diagnose_workload kind=daemonset", "find_unhealthy_pods namespace=<ns>"]
+
+KubeDaemonSetMisScheduled:
+  meaning: DaemonSet pods run on nodes where they shouldn't (node labels/taints changed).
+  check: ["describe_resource kind=daemonset", "compare nodeSelector with node labels"]
+
+KubeJobFailed:
+  meaning: A Job failed (backoffLimit reached). Alert stays until the failed Job is deleted.
+  causes: [script error, timeout (activeDeadlineSeconds), missing credentials]
+  check: ["describe_resource kind=job", "get_pod_logs of the job's last pod (find_unhealthy_pods)"]
+  fix: ["Fix the cause; on dev-qa delete the failed Job (or let ttlSecondsAfterFinished clean it) to clear the alert"]
+
+KubeJobNotCompleted:
+  meaning: Job running longer than expected (default 12h).
+  check: ["get_pod_logs of the job pod", "top_usage to see if it's stuck or slow"]
+
+KubeHpaMaxedOut:
+  meaning: HPA is at maxReplicas for 15m+ - the app wants more capacity than allowed.
+  check: ["describe_resource kind=hpa", "top_usage target=pods namespace=<ns>"]
+  fix: ["Raise maxReplicas (if the cluster has room) or make the app cheaper; check for a traffic spike"]
+
+KubeHpaReplicasMismatch:
+  meaning: HPA hasn't reached its desired replica count for 15m+.
+  causes: [quota, unschedulable pods, metrics unavailable]
+  check: ["describe_resource kind=hpa (conditions)", "namespace_health"]
+
+PodDisruptionBudgetAtLimit:
+  meaning: PDB allows zero more disruptions; node drains will block.
+  causes: [workload already degraded, PDB minAvailable == replicas]
+  check: ["describe_resource kind=poddisruptionbudget", "diagnose_workload"]
+  fix: ["Fix the unhealthy pods, or set maxUnavailable: 1 instead of minAvailable == replicas"]
+
+PodDisruptionBudgetLimit:
+  meaning: Fewer healthy pods than the PDB requires - the app is below its availability target right now.
+  check: ["diagnose_workload for the covered workload"]
+
+CPUThrottlingHigh:
+  meaning: Container is CPU-throttled >25% of the time (hitting its CPU limit). Info-level usually.
+  causes: [CPU limit too low, bursty startup (JVM), noisy workload]
+  check: ["top_usage target=pods sort_by=cpu namespace=<ns>", "query_metrics with rate(container_cpu_cfs_throttled_periods_total[5m])"]
+  fix: ["Raise or remove the CPU limit (keep the request); throttling often shows as latency, not errors"]
+
+# ----------------------------------------------------------------- storage
+KubePersistentVolumeFillingUp:
+  meaning: A PVC is almost full or predicted to fill within 4 days.
+  causes: [log/data growth, missing retention/cleanup, too-small initial size]
+  check: ["query_metrics: kubelet_volume_stats_used_bytes / kubelet_volume_stats_capacity_bytes for the PVC", "describe_resource kind=pvc (storage class, allowVolumeExpansion)"]
+  fix: ["Clean up data or expand the PVC (if the StorageClass allows expansion); prod via change process"]
+
+KubePersistentVolumeInodesFillingUp:
+  meaning: PVC is running out of inodes (many small files).
+  check: ["query_metrics kubelet_volume_stats_inodes_used / kubelet_volume_stats_inodes"]
+
+KubePersistentVolumeErrors:
+  meaning: A PV is in Failed or Pending phase.
+  check: ["describe_resource kind=pv", "get_events for the claim"]
+
+# ----------------------------------------------------------------- quota / capacity
+KubeQuotaAlmostFull:
+  meaning: Namespace ResourceQuota is >90% used. New pods may soon be rejected.
+  check: ["namespace_health (quota section)"]
+  fix: ["Right-size requests/limits or ask for a quota increase"]
+
+KubeQuotaFullyUsed:
+  meaning: Namespace ResourceQuota is 100% used.
+  check: ["namespace_health", "get_events: 'exceeded quota' on ReplicaSets"]
+
+KubeQuotaExceeded:
+  meaning: Namespace usage is above its quota (quota was lowered after pods started).
+  check: ["namespace_health"]
+
+KubeCPUOvercommit:
+  meaning: Sum of CPU requests exceeds what the cluster can tolerate losing a node.
+  check: ["cluster_health node usage", "query_metrics: sum(kube_pod_container_resource_requests{resource='cpu'}) by (namespace)"]
+  fix: ["Reduce over-sized requests or add worker capacity"]
+
+KubeMemoryOvercommit:
+  meaning: Sum of memory requests exceeds what the cluster can tolerate losing a node.
+  check: ["query_metrics: sum(kube_pod_container_resource_requests{resource='memory'}) by (namespace)"]
+  fix: ["Reduce over-sized requests or add worker capacity"]
+
+# ----------------------------------------------------------------- nodes
+KubeNodeNotReady:
+  meaning: A node has been NotReady for 15m+. Pods on it are being evicted/rescheduled.
+  causes: [kubelet/crio down, node out of memory/disk/PIDs, network to API lost, VM powered off]
+  check: ["cluster_health (node conditions)", "describe_resource kind=node name=<node> (Conditions, Events)"]
+  fix: ["Platform team: check the VM/host, `oc debug node/<node>` on dev-qa only; prod via change process"]
+
+KubeNodeUnreachable:
+  meaning: Node is unreachable (taint node.kubernetes.io/unreachable).
+  check: ["describe_resource kind=node", "check the hypervisor / cloud console"]
+
+KubeletTooManyPods:
+  meaning: Node is close to its max pods limit (default 250).
+  check: ["describe_resource kind=node (Allocated resources / pod count)"]
+
+KubeletDown:
+  meaning: Prometheus cannot scrape a kubelet.
+  check: ["cluster_health nodes", "same node also NotReady? then follow KubeNodeNotReady"]
+
+NodeFilesystemSpaceFillingUp:
+  meaning: Node filesystem predicted to fill within 24h/4h.
+  causes: [container images, container logs, emptyDir usage, journald]
+  check: ["query_metrics: node_filesystem_avail_bytes{mountpoint='/var'} / node_filesystem_size_bytes{mountpoint='/var'}"]
+  fix: ["Platform team: image garbage collection thresholds, find large emptyDirs/logs; prod via change process"]
+
+NodeFilesystemAlmostOutOfSpace:
+  meaning: Node filesystem has <5%/<3% space left. Evictions (DiskPressure) are imminent.
+  check: ["cluster_health for DiskPressure", "query_metrics node_filesystem_avail_bytes"]
+
+NodeClockNotSynchronising:
+  meaning: chrony/NTP not synced on a node. Breaks TLS, etcd, tokens.
+  check: ["describe_resource kind=node", "MachineConfig for chrony"]
+
+NodeNetworkReceiveErrs:
+  meaning: NIC is seeing receive errors.
+  check: ["query_metrics rate(node_network_receive_errs_total[5m]) by (instance, device)"]
+
+SystemMemoryExceedsReservation:
+  meaning: System daemons use more memory than the node reserves for them; pods can starve the node.
+  fix: ["Platform team: raise systemReserved via KubeletConfig"]
+
+# ----------------------------------------------------------------- platform / control plane
+ClusterOperatorDown:
+  meaning: A ClusterOperator reports Available=False. The component it manages is broken.
+  check: ["cluster_health (operator message)", "describe_resource kind=clusteroperator name=<name>", "find_unhealthy_pods namespace=openshift-<name>"]
+  fix: ["Follow the operator message; usually a crashlooping pod in openshift-<component>"]
+
+ClusterOperatorDegraded:
+  meaning: A ClusterOperator reports Degraded=True (works, but not as desired).
+  check: ["describe_resource kind=clusteroperator name=<name> -> Degraded message", "find_unhealthy_pods in its namespace"]
+
+ClusterNotUpgradeable:
+  meaning: An operator sets Upgradeable=False, blocking minor upgrades.
+  check: ["describe_resource kind=clusterversion name=version", "check which operator sets Upgradeable=False"]
+
+MCDDrainError:
+  meaning: Machine Config Daemon cannot drain a node for an update.
+  causes: [PodDisruptionBudget allows 0 disruptions, pod with local storage/no controller]
+  check: ["PodDisruptionBudgetAtLimit alerts", "describe_resource kind=machineconfigpool name=worker"]
+
+KubeAPIErrorBudgetBurn:
+  meaning: API server is returning too many errors/slow responses vs its SLO.
+  check: ["cluster_health (kube-apiserver operator)", "query_metrics: sum(rate(apiserver_request_total{code=~'5..'}[5m])) by (resource, verb)"]
+
+KubeAggregatedAPIErrors:
+  meaning: An aggregated API (e.g. metrics, openshift-apiserver) is erroring.
+  check: ["describe_resource kind=apiservice", "cluster_health operators"]
+
+etcdMembersDown:
+  meaning: One or more etcd members are down. Losing quorum = cluster outage.
+  check: ["cluster_health (etcd operator)", "find_unhealthy_pods namespace=openshift-etcd"]
+  fix: ["Escalate to platform team immediately"]
+
+etcdNoLeader:
+  meaning: etcd member has no leader. Critical.
+  fix: ["Escalate to platform team immediately"]
+
+etcdHighFsyncDurations:
+  meaning: etcd disk is slow (WAL fsync p99 high). Causes API latency and leader elections.
+  check: ["query_metrics histogram_quantile(0.99, rate(etcd_disk_wal_fsync_duration_seconds_bucket[5m]))"]
+  fix: ["Storage team: control-plane disks need low-latency SSD; check noisy neighbours"]
+
+HighOverallControlPlaneCPU:
+  meaning: Control-plane nodes are using most of their CPU; losing one could overload the others.
+  check: ["top_usage target=nodes sort_by=cpu"]
+
+TargetDown:
+  meaning: Prometheus cannot scrape some targets of a job (they may be down or the ServiceMonitor is wrong).
+  check: ["query_metrics: up{job='<job>'} == 0", "find_unhealthy_pods namespace=<ns>"]
+  causes: [pods down, NetworkPolicy blocks openshift-monitoring, wrong ServiceMonitor port/path, TLS config]
+
+# ----------------------------------------------------------------- monitoring stack itself
+PrometheusRuleFailures:
+  meaning: Some alerting/recording rules fail to evaluate. Those alerts can't fire!
+  check: ["diagnose_alert shows rule health; query_metrics: rate(prometheus_rule_evaluation_failures_total[5m]) > 0"]
+
+AlertmanagerFailedToSendAlerts:
+  meaning: Alertmanager can't deliver notifications (email/Slack/webhook). People are NOT being paged.
+  check: ["find_unhealthy_pods namespace=openshift-monitoring", "receiver config / network to the receiver"]
+
+AlertmanagerReceiversNotConfigured:
+  meaning: No notification receivers are configured; alerts only show in the console.
+  fix: ["Platform team: configure receivers (email/Slack/MS Teams/webhook) in alertmanager-main secret"]
+
+Watchdog:
+  meaning: Always firing by design. If it stops, the alerting pipeline is broken.
+
+InfoInhibitor:
+  meaning: Always firing by design; used to suppress info-level alerts that have no matching warning.

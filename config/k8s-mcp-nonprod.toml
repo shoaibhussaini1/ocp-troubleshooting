@@ -1,0 +1,25 @@
+# Config for the upstream Red Hat "kubernetes-mcp-server" when pointed at NON-PROD (dev-qa).
+# You have admin there, so the AI may create/update/scale - but never delete.
+# Reference: https://github.com/containers/kubernetes-mcp-server/blob/main/docs/configuration.md
+# The kubeconfig path is passed on the command line by scripts/setup.py (it is per-user).
+
+read_only = false
+disable_destructive = true          # blocks tools annotated destructive (delete / update-in-place)
+toolsets = ["core", "config"]       # add "helm" if you deploy with Helm; fewer tools = fewer tokens per request
+
+# Tools we never want an assistant to use, even on dev:
+disabled_tools = [
+  "pods_run",                        # spinning up arbitrary images
+  "configuration_view",              # would print the kubeconfig (contains your token)
+]
+
+# Never let cluster Secrets reach the AI provider, even on dev.
+[[denied_resources]]
+group = ""
+version = "v1"
+kind = "Secret"
+
+[[denied_resources]]
+group = "oauth.openshift.io"
+version = "v1"
+kind = "OAuthAccessToken"

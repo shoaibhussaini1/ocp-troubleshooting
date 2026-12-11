@@ -1,0 +1,24 @@
+# Runs on every MR so a bad change to the server, configs or redaction rules can't reach the team.
+stages: [test]
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  # If runners can't reach pypi.org, point pip at your mirror:
+  # PIP_INDEX_URL: https://nexus.example.internal/repository/pypi/simple
+
+cache:
+  paths: [.cache/pip]
+
+test:
+  stage: test
+  image: python:3.12-slim    # or your internal mirror of it
+  script:
+    - pip install -q -r requirements-dev.txt
+    - python -c "import tomllib,glob; [tomllib.load(open(f,'rb')) for f in glob.glob('config/*.toml')]"
+    - python -c "import json; [json.load(open(f)) for f in ['.devin/config.json']]"
+    - PYTHONPATH=src python -c "from ocp_troubleshooter.config import load_config; print(load_config().clusters.keys())"
+    - python -m pytest -q
+    - python scripts/token_budget.py   # shows the per-request token cost in the job log
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

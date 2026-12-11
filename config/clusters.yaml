@@ -1,0 +1,57 @@
+# Team-shared cluster inventory. Committed to Git: put NO tokens or passwords here.
+#
+# tier:
+#   nonprod -> you have admin. Served by the "openshift-nonprod" MCP server
+#              (writes allowed, deletes blocked - see k8s-mcp-nonprod.toml).
+#   prod    -> you have read-only. Served by the "openshift-prod-readonly" MCP server
+#              (read_only = true - see k8s-mcp-prod.toml).
+#
+# The custom "ocp-troubleshooter" server is read-only on EVERY tier, whatever your RBAC
+# (including the alert tools: they read Thanos/Alertmanager and never create silences).
+#
+# Each tier gets its own kubeconfig on your laptop:
+#   ~/.kube/ocp-mcp/nonprod.kubeconfig   and   ~/.kube/ocp-mcp/prod.kubeconfig
+# so a prod token can never be picked up by the server that is allowed to write.
+
+clusters:
+  dev:
+    api: https://api.dev.example.internal:6443          # <-- change
+    console: https://console-openshift-console.apps.dev.example.internal
+    tier: nonprod
+    description: Dev cluster
+
+  test:
+    api: https://api.test.example.internal:6443     # <-- change
+    console: https://console-openshift-console.apps.test.example.internal
+    tier: prod
+    description: test cluster (read-only for us)
+
+  prod:
+    api: https://api.prod.example.internal:6443            # <-- change
+    console: https://console-openshift-console.apps.prod.example.internal
+    tier: prod
+    description: Production (read-only for us)
+
+
+# Optional per-cluster keys:
+#   ca_file: /path/to/api-ca.crt       # passed to `oc login --certificate-authority`
+#   web_login: true                    # use `oc login --web` (SSO) by default
+#
+# Alert troubleshooting (Thanos Querier + Alertmanager routes). By default the URLs are derived
+# from `console`: https://thanos-querier-openshift-monitoring.apps.<cluster-domain>
+#   thanos_url: https://thanos-querier-openshift-monitoring.apps.prod.example.internal
+#   alertmanager_url: https://alertmanager-main-openshift-monitoring.apps.prod.example.internal
+#   monitoring_ca_file: /path/to/ingress-ca.crt         # if the *.apps cert is from an internal CA
+#   monitoring_insecure_skip_tls_verify: false          # last resort only (same as curl -k)
+# RBAC needed for your user: cluster role `cluster-monitoring-view` (alerts, rules, metrics) and,
+# on OpenShift 4.16+, role `monitoring-alertmanager-view` in openshift-monitoring (silences).
+
+settings:
+  max_output_chars: 12000    # every tool response is trimmed to this (saves AI credits)
+  default_log_tail: 150
+  oc_timeout_seconds: 45
+  audit_log: ~/.ocp-mcp/audit.log   # every oc command the AI runs, one JSON line each
+  # Alerts the tools concentrate on. Medium/low/warning/info are ignored (only counted).
+  # NOTE: OpenShift's built-in alerts use critical / warning / info - there is no "high".
+  # Add "warning" here to also see e.g. KubePodCrashLooping, KubeDeploymentReplicasMismatch.
+  alert_severities: [critical, high]

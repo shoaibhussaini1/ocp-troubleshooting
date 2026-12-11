@@ -1,0 +1,21 @@
+# Config for the upstream Red Hat "kubernetes-mcp-server" when pointed at UAT/PRE-PROD, PROD and DR.
+# Our RBAC is already read-only there; read_only = true is a second lock in case RBAC ever widens.
+# Reference: https://github.com/containers/kubernetes-mcp-server/blob/main/docs/configuration.md
+
+read_only = true                    # only tools annotated readOnlyHint=true are exposed
+toolsets = ["core", "config"]
+
+disabled_tools = [
+  "configuration_view",             # would print the kubeconfig (contains your token)
+  "pods_exec",                      # belt and braces: no exec into prod pods, even read-only commands
+]
+
+[[denied_resources]]
+group = ""
+version = "v1"
+kind = "Secret"
+
+[[denied_resources]]
+group = "oauth.openshift.io"
+version = "v1"
+kind = "OAuthAccessToken"

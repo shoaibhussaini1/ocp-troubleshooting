@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__ocp-troubleshooter__*",
+      "mcp__openshift-prod-readonly__*"
+    ],
+    "ask": [
+      "mcp__openshift-nonprod__*"
+    ],
+    "deny": [
+      "mcp__openshift-nonprod__pods_delete",
+      "mcp__openshift-nonprod__resources_delete",
+      "mcp__openshift-nonprod__configuration_view",
+      "mcp__openshift-prod-readonly__configuration_view"
+    ]
+  }
+}

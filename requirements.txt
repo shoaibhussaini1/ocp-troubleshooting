@@ -1,0 +1,3 @@
+# Runtime deps for the ocp-troubleshooter MCP server. Tested with mcp 2.3.
+mcp>=2.0,<3
+PyYAML>=6.0
