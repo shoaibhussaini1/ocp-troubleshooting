@@ -125,6 +125,40 @@ def test_diagnose_application_builds_uid_backed_dependency_chain(fake_env):
     assert "PersistentVolume pv-data --uses--> StorageClass fast" in out
 
 
+def test_diagnose_application_resolves_deploymentconfig_plain_map_selector(fake_env):
+    import copy
+    import json
+    from conftest import CRASH_POD
+
+    rules_file = fake_env["tmp"] / "rules.json"
+    rules = json.loads(rules_file.read_text())
+    pod = copy.deepcopy(CRASH_POD)
+    pod["metadata"]["name"] = "payments-1-abcde"
+    pod["metadata"]["uid"] = "pod-uid"
+    pod["metadata"]["labels"] = {"app": "payments"}
+    pod["metadata"]["ownerReferences"] = [{"kind": "ReplicationController", "name": "payments-1", "uid": "rc-uid"}]
+    dc = {"kind": "DeploymentConfig",
+          "metadata": {"name": "payments", "namespace": "shop", "uid": "dc-uid"},
+          "spec": {"replicas": 1, "selector": {"app": "payments"}}}
+    rc = {"metadata": {"name": "payments-1", "namespace": "shop", "uid": "rc-uid",
+                       "ownerReferences": [{"kind": "DeploymentConfig", "name": "payments", "uid": "dc-uid"}]}}
+    rules[:0] = [
+        {"match": ["get deploymentconfig payments -n shop"], "stdout": json.dumps(dc)},
+        {"match": ["get pods -n shop -l app=payments --limit=100"], "stdout": json.dumps({"items": [pod]})},
+        {"match": ["get replicationcontrollers -n shop -l app=payments --limit=100"],
+         "stdout": json.dumps({"items": [rc]})},
+        {"match": ["get services -n shop --limit=100"], "stdout": json.dumps({"items": []})},
+        {"match": ["get routes -n shop --limit=100"], "stdout": json.dumps({"items": []})},
+    ]
+    rules_file.write_text(json.dumps(rules))
+
+    out = fake_env["server"].diagnose_application("dev-qa", "shop", "payments", resource_kind="dc")
+    assert "Invalid label selector" not in out
+    assert "payments-1-abcde" in out
+    assert "DeploymentConfig shop/payments --owns--> ReplicationController shop/payments-1" in out
+    assert "ReplicationController shop/payments-1 --owns--> Pod shop/payments-1-abcde" in out
+
+
 def test_check_route_finds_port_and_readiness_breaks(fake_env):
     out = fake_env["server"].check_route("dev-qa", "shop", "api")
     assert "targetPort 'http' matches no Service port" in out
@@ -165,3 +199,4 @@ def test_runbooks(fake_env):
     assert "oomkilled" in s.list_runbooks()
     assert "OOMKilled" in s.get_runbook("oomkilled")
     assert s.get_runbook("../README").startswith("ERROR")
+    assert s.get_runbook("../../config/clusters").startswith("ERROR")

@@ -323,7 +323,10 @@ def diagnose_application(cluster_name: str, namespace: str, application_name: st
     if not kind:
         raise ValueError(f"resource_kind must be one of {sorted(set(WORKLOAD_KINDS.values()))}")
     workload = oc().json(c, ["get", kind, name, "-n", ns])
-    selector = dep.kubernetes_selector(workload.get("spec", {}).get("selector", {}))
+    raw = workload.get("spec", {}).get("selector") or {}
+    if raw and not ({"matchLabels", "matchExpressions"} & raw.keys()):
+        raw = {"matchLabels": raw}  # DeploymentConfig uses a plain label map
+    selector = dep.kubernetes_selector(raw)
     calls = {
         "pods": (lambda: oc().json(c, ["get", "pods", "-n", ns, "-l", valid_selector(selector),
                                            "--limit=100"])) if selector else (lambda: {"items": []}),
