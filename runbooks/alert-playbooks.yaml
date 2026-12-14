@@ -8,7 +8,7 @@ KubePodCrashLooping:
   meaning: A container keeps restarting (CrashLoopBackOff) for 15m+.
   causes: [app error on start, missing config/secret value, OOMKilled, liveness probe too aggressive, dependency down]
   check: ["diagnose_pod on the pod: last exit code + PREVIOUS logs", "get_events for the pod"]
-  fix: ["Fix by root cause; exit 137 -> see OOMKilled runbook; exit 143 + probe failures -> add startupProbe"]
+  fix: ["Fix by root cause; exit 137 is SIGKILL and needs the termination reason to establish OOM; exit 143 plus probe evidence may justify startup-probe review"]
   runbook: crashloopbackoff
 
 KubePodNotReady:

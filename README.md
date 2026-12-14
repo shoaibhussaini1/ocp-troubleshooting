@@ -5,7 +5,7 @@ OpenShift clusters safely. Clone it, run one setup script, log in, and ask the a
 "resolve alerts on prod".
 
 **Default = alerts mode**: one server, three tools, and one call (`resolve_alerts`) that returns
-grouped issues with evidence and a concrete fix, using as few tokens as possible
+grouped issues with evidence and justified next steps, using as few tokens as possible
 (see [Token budget](#token-budget)). `--profile full` adds the general troubleshooting tools and the two upstream servers below.
 
 ```
@@ -23,7 +23,7 @@ OpenShift login, so the cluster's RBAC and audit logs see the real person.
 
 | Server | What it's for | Tools |
 |---|---|---|
-| `ocp-troubleshooter` | Opinionated diagnosis. One call does several `oc` reads and returns a short verdict, so the AI needs fewer round trips (fewer credits). | Workloads: `list_clusters`, `cluster_health`, `namespace_health`, `find_unhealthy_pods`, `diagnose_workload`, `diagnose_pod`, `check_route`, `get_events`, `get_pod_logs`, `describe_resource`, `top_usage`, `list_runbooks`, `get_runbook`. **Alerts:** `list_alerts`, `diagnose_alert`, `alert_noise_report`, `list_silences`, `query_metrics`. Prompts: `triage`, `handover_note`, `alert_triage` |
+| `ocp-troubleshooter` | Opinionated, read-only diagnosis using bounded `oc` reads and deterministic analysis. | Workloads: `list_clusters`, `cluster_health`, `namespace_health`, `find_unhealthy_pods`, `diagnose_workload`, `diagnose_configuration`, `diagnose_application`, `diagnose_pod`, `check_route`, `get_events`, `get_pod_logs`, `describe_resource`, `top_usage`, `list_runbooks`, `get_runbook`. **Alerts:** `resolve_alerts`, `list_alerts`, `diagnose_alert`, `alert_noise_report`, `list_silences`, `query_metrics`. Prompts: `triage`, `handover_note`, `alert_triage` |
 | `openshift-nonprod` | Generic get/list/logs plus **changes** on dev (scale, apply a fix) | upstream `core` + `config` toolsets, deletes disabled |
 | `openshift-prod-readonly` | Generic browsing of any resource on test / prod / dr | upstream, `read_only = true` |
 
@@ -87,20 +87,18 @@ Full profile:
 
 ## Alert severity focus
 
-The alert tools concentrate on **critical** and **high** alerts. Medium, low, warning and info alerts are
-not shown; they are only counted (`ignored lower-severity: warning=12, info=3`) so nobody wastes time
-or credits on them. Change the team-wide list in `config/clusters.yaml`:
+The alert tools prioritize **critical** and **high** alerts and include actionable **warning** alerts by
+default. Medium, low and info alerts are summarized. Change the team-wide list in `config/clusters.yaml`:
 
 ```yaml
 settings:
-  alert_severities: [critical, high]   # add warning to include KubePodCrashLooping etc.
+  alert_severities: [critical, high, warning]
 ```
 
 OpenShift's built-in alerts only use `critical`, `warning` and `info`; `high`, `medium` and `low` come from
-app teams' own PrometheusRules. With the default list, built-in **warning** alerts such as
-`KubePodCrashLooping`, `KubeDeploymentReplicasMismatch` and `ClusterOperatorDegraded` are ignored.
-For a one-off look at everything: `list_alerts severity=all`. `diagnose_alert` still explains any alert you name,
-with a note if it's below the focus.
+app teams' own PrometheusRules. Built-in **warning** alerts such as `KubePodCrashLooping`,
+`KubeDeploymentReplicasMismatch` and `ClusterOperatorDegraded` are included. For every severity, use
+`list_alerts severity=all`. `diagnose_alert` still explains any named alert.
 
 ## Token budget
 
@@ -110,18 +108,18 @@ the conversation so far. So the cheapest setup has few tools and needs few calls
 
 | | `--profile full` | alerts mode (default) |
 |---|---|---|
-| Tools advertised | 19 + two upstream servers | 3 (`resolve_alerts`, `diagnose_alert`, `get_pod_logs`) |
-| Fixed cost per request (`python scripts/token_budget.py`) | ~3,600 + upstream servers | **~950** |
+| Tools advertised | 21 + two upstream servers | 3 (`resolve_alerts`, `diagnose_alert`, `get_pod_logs`) |
+| Fixed cost per request (`python scripts/token_budget.py`) | ~4,257 + upstream servers | **~1,167** |
 | Calls to get from "alerts firing" to fixes | 3-6 (list, then diagnose each, then logs) | **1** (`resolve_alerts`) |
 | Tool output (test data, 2-4 issues) | ~500-1,500 tokens over 3-5 calls | ~150-350 tokens, 1 call |
-| **Rough total for one "fix the alerts" chat** | 4-6 requests x ~3,600+ = **15-25k+** | 2 requests x ~950 + output = **~2.5k** |
+| **Rough total for one "fix the alerts" chat** | 4-6 requests x ~4,257+ = **17-26k+** | 2 requests x ~1,167 + output = **~2.7k** |
 
 What `resolve_alerts` does on your laptop, so the model doesn't have to spend tokens on it:
-- keeps only critical/high, drops silenced and inhibited alerts, and counts the rest in one line;
+- prioritizes critical/high and includes warning alerts, drops silenced and inhibited alerts, and counts lower severities in one line;
 - groups alerts by root object (node, operator, workload, PVC). Pod alerts and the deployment alert for the same app become one issue;
 - links symptoms to causes ("likely a symptom of #1 (its node worker-3 is alerting)");
 - reads only the evidence that matters: exit code, the last two warning events, and up to four distinct **error** lines from the crashed container's previous logs (repeats with different timestamps are collapsed);
-- writes a concrete fix: `raise memory limit of api 512Mi -> 768Mi`, `expand 10Gi -> 15Gi`, playbook steps, plus who applies it on this tier.
+- returns evidence-linked next steps and the responsible team. It does not invent a memory target or execute changes.
 
 Habits that save more:
 - Use the **`fix_alerts`** prompt (VS Code: `/mcp.ocp-troubleshooter.fix_alerts`). It tells the model to make one call and answer in at most four lines per issue.
@@ -149,14 +147,18 @@ Habits that save more:
 ```
 config/clusters.yaml           cluster inventory + output limits (shared, committed)
 config/k8s-mcp-*.toml          upstream server policy per tier (read_only, denied Secrets, disabled tools)
-src/ocp_troubleshooter/        the custom MCP server
+src/ocp_troubleshooter/        canonical Python package for the custom MCP server
   oc.py                        the ONLY code that runs oc: verb allow-list, secret block, redaction, audit
   analyzers.py                 pure functions: JSON -> short findings (unit tested)
   monitoring.py                GET-only client for Thanos Querier + Alertmanager (bearer token stays internal)
   alerts.py                    pure functions: rules/alerts/silences JSON -> short findings
+  dependencies.py              UID-backed observed workload dependency graph
   server.py                    MCP tools + prompts
+src/*.py                       compatibility wrappers for legacy flat imports
 runbooks/*.md                  team runbooks the assistant reads via get_runbook
 runbooks/alert-playbooks.yaml  per-alert meaning / causes / checks / fix, shown by diagnose_alert (40+ OpenShift alerts)
+policies/                      partial diagnostic registry and separate OpenShift/middleware issue index
+docs/                          project continuity docs; reports/ records coverage and validation
 scripts/setup.py               venv + client config generation (VS Code, Devin, Copilot CLI); --profile alerts|full
 scripts/token_budget.py        fixed token cost per request for each profile
 scripts/ocp_login.py           login into per-tier kubeconfig, renames contexts to dev/prod/...
@@ -169,6 +171,8 @@ tests/                         pytest with a fake `oc`: tools, safety rules, scr
 ## Contributing
 
 - **New runbook**: add `runbooks/<kebab-name>.md` (first line = title). It's instantly available via `get_runbook`.
+- **Dependency graph**: `diagnose_application` reports observed owner-UID, Service selector, Route target, PVC/PV, and pod-node edges. It does not probe external middleware or infer causation.
+- **Configuration/security**: `diagnose_configuration` inspects ConfigMap key names and optional references, Secret reference names and pod events, SCC assignment, direct service-account role bindings, and static namespaced Istio configuration. It never reads Secret objects or values; effective RBAC and live mesh behavior are not fully established.
 - **New alert playbook** (e.g. for our own app alerts): add an entry keyed by the exact alertname to
   `runbooks/alert-playbooks.yaml` (keys: `meaning`, `causes`, `check`, `fix`, `runbook`). CI validates the file.
   If a pod problem should point to it, add it to `HINTS` in `analyzers.py`.

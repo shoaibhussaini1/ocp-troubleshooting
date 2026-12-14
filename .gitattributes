@@ -1,0 +1,2 @@
+# The fake oc executable is launched directly by Linux tests; preserve its shebang.
+tests/bin/fake_oc.py text eol=lf

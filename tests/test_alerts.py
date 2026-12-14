@@ -166,16 +166,17 @@ def mon_env(fake_env):
     MonitoringClient._tokens.clear()
 
 
-def test_default_focus_is_critical_and_high_only(mon_env):
+def test_default_focus_includes_open_shift_warning(mon_env):
     out = mon_env["server"].list_alerts("dev-qa")
-    assert "Focus: critical, high only" in out
+    assert "Focus: critical, high, warning only" in out
     assert "[critical] KubeNodeNotReady" in out and "node=worker-3" in out
     assert "[high] PaymentsApiHighErrorRate" in out  # "High" label normalised
+    assert "[warning] KubePodCrashLooping" in out
+    assert "[warning] ClusterOperatorDegraded" in out
     assert out.index("KubeNodeNotReady") < out.index("PaymentsApiHighErrorRate")  # most severe first
-    for ignored in ("KubePodCrashLooping", "ClusterOperatorDegraded", "KubeDeploymentReplicasMismatch",
-                    "PaymentsApiSlowRequests", "CPUThrottlingHigh"):
+    for ignored in ("PaymentsApiSlowRequests", "CPUThrottlingHigh"):
         assert ignored not in out, ignored
-    assert "ignored lower-severity: warning=3, medium=1" in out
+    assert "ignored lower-severity: medium=1" in out
     assert "Watchdog" not in out.split("Next:")[0]
 
 
@@ -197,7 +198,7 @@ def test_list_alerts_filters(mon_env):
     out = s.list_alerts("dev-qa", namespace="billing")
     assert "PaymentsApiHighErrorRate" in out and "medium=1" in out and "KubeNodeNotReady" not in out
     out = s.list_alerts("dev-qa", namespace="shop")
-    assert "No firing alerts match" in out and "warning=2" in out and "Watchdog is firing" in out
+    assert "2 alert instance(s)" in out and "warning=2" in out and "KubePodCrashLooping" in out
 
 
 def test_focus_is_configurable(mon_env):
@@ -223,7 +224,7 @@ def test_diagnose_alert_end_to_end(mon_env):
     assert "1b2c3d4e" not in out  # uid stripped from rule source
     assert "Red Hat runbook: https://github.com/openshift/runbooks" in out
     assert "1 firing, 0 pending" in out
-    assert "below the team focus" in out  # warning-level alert still explained when asked for
+    assert "below the team focus" not in out  # warning is part of the default focus
     assert "Expression right now" in out and "pod=api-7d9f-abcde" in out
     assert "namespace shop => 310" in out  # 24h history
     assert "--- pod shop/api-7d9f-abcde ---" in out and "OOMKilled" in out  # correlated with oc
@@ -257,9 +258,9 @@ def test_alertmanager_forbidden_degrades_gracefully(mon_env):
 def test_noise_report_focus(mon_env):
     out = mon_env["server"].alert_noise_report("dev-qa", hours=24)
     assert "KubeNodeNotReady: 95 min" in out and "PaymentsApiHighErrorRate: 60 min, ~6" in out and "FLAPPING" in out
-    assert "TargetDown" not in out and "KubePodCrashLooping" not in out and "Watchdog" not in out
+    assert "TargetDown" in out and "KubePodCrashLooping" in out and "Watchdog" not in out
     sent = [q["query"] for p, q, _ in FakeMonitoring.seen if p == "/api/v1/query"]
-    assert any('severity=~"critical|high"' in q for q in sent)
+    assert any('severity=~"critical|high|warning"' in q for q in sent)
 
 
 def test_noise_report_all(mon_env):
@@ -284,7 +285,7 @@ def test_query_metrics(mon_env):
 
 def test_cluster_health_includes_alert_summary(mon_env):
     out = mon_env["server"].cluster_health("dev-qa")
-    assert "Alerts firing: critical=1, high=1 | ignored lower-severity: warning=3, medium=1" in out
+    assert "Alerts firing: critical=1, high=1, warning=3 | ignored lower-severity: medium=1" in out
     assert "KubeNodeNotReady(x1)" in out and "KubePodCrashLooping" not in out
 
 
@@ -331,7 +332,8 @@ def test_diagnose_alert_brief_is_compact(mon_env):
     brief = s.diagnose_alert("dev-qa", "KubePodCrashLooping")
     full = s.diagnose_alert("dev-qa", "KubePodCrashLooping", detail="full")
     assert len(brief) < len(full) * 0.6
-    assert "last exit of api: OOMKilled code=137" in brief and "512Mi -> 768Mi" in brief
+    assert "last exit of api: OOMKilled code=137" in brief
+    assert "no safe new limit can be calculated" in brief and "512Mi -> 768Mi" not in brief
     assert "Playbook fix:" in brief and "Common causes" not in brief
 
 
@@ -342,14 +344,14 @@ def _focus(mon_env, sevs):
     mon_env["server"]._state.clear()
 
 
-def test_resolve_alerts_default_focus(mon_env):
+def test_resolve_alerts_default_focus_includes_warning(mon_env):
     out = mon_env["server"].resolve_alerts("dev-qa")
-    assert out.startswith("dev-qa (nonprod): 2 issue(s) from 2 alert(s) [critical=1, high=1]")
-    assert "ignored lower-severity: warning=3, medium=1; silenced: 1" in out
+    assert out.startswith("dev-qa (nonprod): 4 issue(s) from 5 alert(s)")
+    assert "ignored lower-severity: medium=1; silenced: 1" in out
     assert "#1 [critical] KubeNodeNotReady - node worker-3" in out
-    assert "#2 [high] PaymentsApiHighErrorRate - svc billing/payments-api" in out
+    assert "PaymentsApiHighErrorRate - svc billing/payments-api" in out
     assert "fix: Platform team: check the VM/host" in out
-    assert "KubePodCrashLooping" not in out
+    assert "KubePodCrashLooping" in out and "ClusterOperatorDegraded" in out
 
 
 def test_resolve_alerts_groups_and_links_root_cause(mon_env):
@@ -358,16 +360,18 @@ def test_resolve_alerts_groups_and_links_root_cause(mon_env):
     assert "KubeDeploymentReplicasMismatch + KubePodCrashLooping x2 - shop/api" in out  # grouped into one issue
     assert "last exit of api: OOMKilled code=137 (mem limit 512Mi)" in out
     assert "OutOfMemoryError" in out and "INFO starting api" not in out  # only error lines from logs
-    assert "raise memory limit of api 512Mi -> 768Mi" in out
+    assert "investigate OOMKilled container api" in out
+    assert "no safe new limit can be calculated" in out
     assert "likely a symptom of #1 (its node worker-3 is alerting)" in out
     assert "operator ingress" in out and "Degraded=True" in out
     for leak in ("hunter22", "SuperSecret123", "sha256~FAKE"):
         assert leak not in out
 
 
-def test_resolve_alerts_nothing_firing(mon_env):
+def test_resolve_alerts_includes_warning_findings_by_default(mon_env):
     out = mon_env["server"].resolve_alerts("dev-qa", namespace="shop")
-    assert out.startswith("dev-qa: no critical/high alerts firing in shop.") and "warning=2" in out
+    assert "dev-qa (nonprod): 1 issue(s) from 2 alert(s) [warning=2]" in out
+    assert "KubePodCrashLooping" in out and "ignored lower-severity: 0" in out
 
 
 def test_resolve_is_one_call_and_small(mon_env):

@@ -1,0 +1,2345 @@
+schema_version: 1
+source: DevOps_SRE_Production_Issues_Handbook_18_myk6.pdf
+extraction_status: VERIFIED_180_UNIQUE_IDS
+implementation_commit: WORKTREE_UNCOMMITTED
+entries:
+  - issue_id: 1
+    title: "EC2 instance unexpectedly terminated"
+    category: "AWS infrastructure"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 2
+    title: "EC2 instance status checks failed"
+    category: "AWS infrastructure"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 3
+    title: "EC2 instance CPU utilization reached 100%"
+    category: "AWS infrastructure"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 4
+    title: "EC2 memory exhaustion"
+    category: "AWS infrastructure"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 5
+    title: "EBS volume running out of disk space"
+    category: "AWS infrastructure"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 6
+    title: "EBS volume IOPS throttling"
+    category: "AWS infrastructure"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 7
+    title: "EBS volume detached unexpectedly"
+    category: "AWS infrastructure"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 8
+    title: "Auto Scaling Group not launching instances"
+    category: "AWS infrastructure"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 9
+    title: "Auto Scaling Group continuously replacing healthy instances"
+    category: "AWS infrastructure"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 10
+    title: "Application Load Balancer returning 502 errors"
+    category: "AWS infrastructure"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 11
+    title: "ALB returning 503 Service Unavailable"
+    category: "AWS infrastructure"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 12
+    title: "ALB returning 504 Gateway Timeout"
+    category: "AWS infrastructure"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 13
+    title: "Target group showing unhealthy targets"
+    category: "AWS infrastructure"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 14
+    title: "AWS NAT Gateway connection exhaustion"
+    category: "AWS infrastructure"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 15
+    title: "VPC routing issues"
+    category: "AWS infrastructure"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 16
+    title: "Security Group blocking application traffic"
+    category: "AWS infrastructure"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 17
+    title: "IAM permission denied errors"
+    category: "AWS infrastructure"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 18
+    title: "AWS service quota exceeded"
+    category: "AWS infrastructure"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 19
+    title: "S3 bucket access denied"
+    category: "AWS infrastructure"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 20
+    title: "Cross-region replication failure"
+    category: "AWS infrastructure"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 21
+    title: "Pod stuck in Pending state"
+    category: "Kubernetes"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: PARTIAL
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: "tests/test_tools.py::test_find_unhealthy_pods_namespace"
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "runbooks/pending-pods.md"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 22
+    title: "CrashLoopBackOff"
+    category: "Kubernetes"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: PARTIAL
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: "tests/test_tools.py::test_diagnose_pod_uses_previous_logs_and_redacts"
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "runbooks/crashloopbackoff.md"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 23
+    title: "ImagePullBackOff"
+    category: "Kubernetes"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: PARTIAL
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "runbooks/imagepullbackoff.md"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 24
+    title: "ErrImagePull"
+    category: "Kubernetes"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: PARTIAL
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "runbooks/imagepullbackoff.md"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 25
+    title: "OOMKilled containers"
+    category: "Kubernetes"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: PARTIAL
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: "tests/test_tools.py::test_oom_recommendation_names_only_the_oomkilled_container"
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "runbooks/oomkilled.md"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 26
+    title: "Pod CPU throttling"
+    category: "Kubernetes"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: NOT_VERIFIED
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 27
+    title: "Node NotReady"
+    category: "Kubernetes"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: PARTIAL
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 28
+    title: "Node disk pressure"
+    category: "Kubernetes"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: PARTIAL
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 29
+    title: "Node memory pressure"
+    category: "Kubernetes"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: PARTIAL
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 30
+    title: "Kubernetes API server unavailable"
+    category: "Kubernetes"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: PARTIAL
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 31
+    title: "Kubelet not responding"
+    category: "Kubernetes"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: PARTIAL
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 32
+    title: "CoreDNS resolution failure"
+    category: "Kubernetes"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: RUNBOOK_ONLY
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "runbooks/networking-dns-tls.md"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 33
+    title: "Service not routing traffic to pods"
+    category: "Kubernetes"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: PARTIAL
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: "tests/test_tools.py::test_check_route_finds_port_and_readiness_breaks"
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "runbooks/route-503.md"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 34
+    title: "Ingress controller unavailable"
+    category: "Kubernetes"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: PARTIAL
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "runbooks/route-503.md"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 35
+    title: "Ingress returning 502/503 errors"
+    category: "Kubernetes"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: PARTIAL
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: "tests/test_tools.py::test_check_route_finds_port_and_readiness_breaks"
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "runbooks/route-503.md"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 36
+    title: "Persistent Volume stuck in Pending"
+    category: "Kubernetes"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: PARTIAL
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "runbooks/storage-diagnostics.md"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 37
+    title: "PVC mount failures"
+    category: "Kubernetes"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: PARTIAL
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "runbooks/storage-diagnostics.md"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 38
+    title: "StatefulSet pods not starting"
+    category: "Kubernetes"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: PARTIAL
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 39
+    title: "Deployment rollout stuck"
+    category: "Kubernetes"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: PARTIAL
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 40
+    title: "Kubernetes HPA not scaling pods"
+    category: "Kubernetes"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: NOT_VERIFIED
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 41
+    title: "Cluster Autoscaler not scaling nodes"
+    category: "Kubernetes"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: NOT_VERIFIED
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 42
+    title: "Pod eviction due to resource pressure"
+    category: "Kubernetes"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: PARTIAL
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 43
+    title: "Network policy blocking pod communication"
+    category: "Kubernetes"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: RUNBOOK_ONLY
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "runbooks/networking-dns-tls.md"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 44
+    title: "Container runtime failure"
+    category: "Kubernetes"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: PARTIAL
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 45
+    title: "etcd cluster quorum loss"
+    category: "Kubernetes"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: PARTIAL
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 46
+    title: "Jenkins controller unavailable"
+    category: "CI/CD"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 47
+    title: "Jenkins agent disconnected"
+    category: "CI/CD"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 48
+    title: "Pipeline stuck indefinitely"
+    category: "CI/CD"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 49
+    title: "Build failure due to dependency download"
+    category: "CI/CD"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 50
+    title: "Docker image build failure"
+    category: "CI/CD"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 51
+    title: "Docker registry authentication failure"
+    category: "CI/CD"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 52
+    title: "Image push failure"
+    category: "CI/CD"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 53
+    title: "Incorrect image version deployed"
+    category: "CI/CD"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 54
+    title: "Pipeline using outdated configuration"
+    category: "CI/CD"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 55
+    title: "Deployment failed after successful build"
+    category: "CI/CD"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 56
+    title: "Git webhook not triggering pipelines"
+    category: "CI/CD"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 57
+    title: "Jenkins workspace disk full"
+    category: "CI/CD"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 58
+    title: "Concurrent deployment conflicts"
+    category: "CI/CD"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 59
+    title: "Terraform pipeline failed"
+    category: "CI/CD"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 60
+    title: "Rollback pipeline failure"
+    category: "CI/CD"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 61
+    title: "Linux server CPU utilization at 100%"
+    category: "Linux"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 62
+    title: "Memory exhaustion"
+    category: "Linux"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 63
+    title: "Swap utilization reached 100%"
+    category: "Linux"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 64
+    title: "Root filesystem 100% full"
+    category: "Linux"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 65
+    title: "Inode exhaustion"
+    category: "Linux"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 66
+    title: "Zombie processes accumulating"
+    category: "Linux"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 67
+    title: "High load average"
+    category: "Linux"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 68
+    title: "Kernel panic"
+    category: "Linux"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 69
+    title: "SSH connection refused"
+    category: "Linux"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 70
+    title: "SSH authentication failure"
+    category: "Linux"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 71
+    title: "File descriptor exhaustion"
+    category: "Linux"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 72
+    title: "Too many open processes"
+    category: "Linux"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 73
+    title: "Systemd service repeatedly restarting"
+    category: "Linux"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 74
+    title: "NTP time synchronization failure"
+    category: "Linux"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 75
+    title: "Linux server unexpectedly rebooted"
+    category: "Linux"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 76
+    title: "DNS resolution failure"
+    category: "Networking and DNS"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: RUNBOOK_ONLY
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 77
+    title: "DNS propagation delays"
+    category: "Networking and DNS"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: RUNBOOK_ONLY
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 78
+    title: "DNS records pointing to incorrect IP"
+    category: "Networking and DNS"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: RUNBOOK_ONLY
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 79
+    title: "SSL certificate expired"
+    category: "Networking and DNS"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: RUNBOOK_ONLY
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 80
+    title: "SSL certificate chain validation failure"
+    category: "Networking and DNS"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: RUNBOOK_ONLY
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 81
+    title: "TLS handshake failure"
+    category: "Networking and DNS"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: RUNBOOK_ONLY
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 82
+    title: "Firewall blocking application traffic"
+    category: "Networking and DNS"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: RUNBOOK_ONLY
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 83
+    title: "Network packet loss"
+    category: "Networking and DNS"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: RUNBOOK_ONLY
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 84
+    title: "High network latency"
+    category: "Networking and DNS"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: RUNBOOK_ONLY
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 85
+    title: "TCP connection timeout"
+    category: "Networking and DNS"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: RUNBOOK_ONLY
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 86
+    title: "Connection reset by peer"
+    category: "Networking and DNS"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: RUNBOOK_ONLY
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 87
+    title: "Port already in use"
+    category: "Networking and DNS"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: RUNBOOK_ONLY
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 88
+    title: "NAT connection exhaustion"
+    category: "Networking and DNS"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: RUNBOOK_ONLY
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 89
+    title: "Load balancer connection exhaustion"
+    category: "Networking and DNS"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: RUNBOOK_ONLY
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 90
+    title: "MTU mismatch causing connectivity issues"
+    category: "Networking and DNS"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: RUNBOOK_ONLY
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 91
+    title: "Application returning HTTP 500"
+    category: "Applications and microservices"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: PARTIAL
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 92
+    title: "HTTP 502 Bad Gateway"
+    category: "Applications and microservices"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: PARTIAL
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 93
+    title: "HTTP 503 Service Unavailable"
+    category: "Applications and microservices"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: PARTIAL
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 94
+    title: "HTTP 504 Gateway Timeout"
+    category: "Applications and microservices"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: PARTIAL
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 95
+    title: "Application memory leak"
+    category: "Applications and microservices"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: RUNBOOK_ONLY
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "runbooks/oomkilled.md"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 96
+    title: "Application CPU spike"
+    category: "Applications and microservices"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: NOT_VERIFIED
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 97
+    title: "Thread pool exhaustion"
+    category: "Applications and microservices"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 98
+    title: "Connection pool exhaustion"
+    category: "Applications and microservices"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 99
+    title: "Application startup failure"
+    category: "Applications and microservices"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: PARTIAL
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 100
+    title: "Application health check failing"
+    category: "Applications and microservices"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: PARTIAL
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 101
+    title: "Microservice-to-microservice communication failure"
+    category: "Applications and microservices"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: RUNBOOK_ONLY
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "runbooks/dependency-diagnostics.md"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 102
+    title: "API rate limiting"
+    category: "Applications and microservices"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 103
+    title: "API response latency increased"
+    category: "Applications and microservices"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 104
+    title: "Application deadlock"
+    category: "Applications and microservices"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: NOT_VERIFIED
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 105
+    title: "Excessive garbage collection"
+    category: "Applications and microservices"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: NOT_VERIFIED
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 106
+    title: "Unhandled exception after deployment"
+    category: "Applications and microservices"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: PARTIAL
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 107
+    title: "Configuration mismatch between environments"
+    category: "Applications and microservices"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: PARTIAL
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 108
+    title: "Incorrect environment variables"
+    category: "Applications and microservices"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: PARTIAL
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 109
+    title: "Session management failure"
+    category: "Applications and microservices"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 110
+    title: "Circuit breaker continuously opening"
+    category: "Applications and microservices"
+    policy_id: null
+    evidence_sources: ["OpenShift API/oc"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "OpenShift API read permissions; least-privilege, tier-scoped"
+    required_integration: "OpenShift API/oc"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 111
+    title: "Database connection exhaustion"
+    category: "Databases"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 112
+    title: "Database CPU utilization at 100%"
+    category: "Databases"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 113
+    title: "Database storage full"
+    category: "Databases"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 114
+    title: "Slow SQL queries"
+    category: "Databases"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 115
+    title: "Database deadlocks"
+    category: "Databases"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 116
+    title: "Database replication lag"
+    category: "Databases"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 117
+    title: "Primary database failure"
+    category: "Databases"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 118
+    title: "Read replica unavailable"
+    category: "Databases"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 119
+    title: "Database failover failure"
+    category: "Databases"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 120
+    title: "Connection timeout"
+    category: "Databases"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 121
+    title: "Too many database connections"
+    category: "Databases"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 122
+    title: "Database backup failure"
+    category: "Databases"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 123
+    title: "Database restore failure"
+    category: "Databases"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 124
+    title: "Transaction log full"
+    category: "Databases"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 125
+    title: "Database schema migration failure"
+    category: "Databases"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 126
+    title: "Terraform state file corruption"
+    category: "Terraform and IaC"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 127
+    title: "Terraform state lock stuck"
+    category: "Terraform and IaC"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 128
+    title: "Infrastructure drift"
+    category: "Terraform and IaC"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 129
+    title: "Accidental resource destruction"
+    category: "Terraform and IaC"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 130
+    title: "Terraform apply partially completed"
+    category: "Terraform and IaC"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 131
+    title: "Incorrect resource dependency"
+    category: "Terraform and IaC"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 132
+    title: "Duplicate resource creation"
+    category: "Terraform and IaC"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 133
+    title: "Wrong AWS region configuration"
+    category: "Terraform and IaC"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 134
+    title: "Secrets exposed in Terraform state"
+    category: "Terraform and IaC"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 135
+    title: "Terraform provider version incompatibility"
+    category: "Terraform and IaC"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 136
+    title: "Prometheus server unavailable"
+    category: "Monitoring and observability"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: PARTIAL
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: "tests/test_alerts.py::test_monitoring_client_only_reads_allowlisted_paths"
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 137
+    title: "Prometheus targets showing DOWN"
+    category: "Monitoring and observability"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: PARTIAL
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: "tests/test_alerts.py::test_diagnose_alert_end_to_end"
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 138
+    title: "Prometheus storage full"
+    category: "Monitoring and observability"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: NOT_VERIFIED
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 139
+    title: "Grafana dashboard unavailable"
+    category: "Monitoring and observability"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: NOT_VERIFIED
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 140
+    title: "Alertmanager not sending alerts"
+    category: "Monitoring and observability"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: NOT_VERIFIED
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 141
+    title: "False-positive alerts"
+    category: "Monitoring and observability"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: PARTIAL
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: "tests/test_alerts.py::test_noise_report_focus"
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 142
+    title: "Missing production alerts"
+    category: "Monitoring and observability"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: NOT_VERIFIED
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 143
+    title: "Log ingestion failure"
+    category: "Monitoring and observability"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 144
+    title: "Elasticsearch cluster red status"
+    category: "Monitoring and observability"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 145
+    title: "Loki ingestion failure"
+    category: "Monitoring and observability"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 146
+    title: "Distributed tracing unavailable"
+    category: "Monitoring and observability"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 147
+    title: "High-cardinality Prometheus metrics"
+    category: "Monitoring and observability"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 148
+    title: "Monitoring agent consuming excessive CPU"
+    category: "Monitoring and observability"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 149
+    title: "Incorrect alert thresholds"
+    category: "Monitoring and observability"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: PARTIAL
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 150
+    title: "Metrics collection gaps"
+    category: "Monitoring and observability"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: NOT_VERIFIED
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 151
+    title: "AWS access keys accidentally exposed"
+    category: "Security and secrets"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 152
+    title: "Kubernetes secrets leaked"
+    category: "Security and secrets"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: PARTIAL
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: "tests/test_safety.py::test_secrets_never_readable"
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 153
+    title: "Vault unavailable"
+    category: "Security and secrets"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 154
+    title: "Secret rotation failure"
+    category: "Security and secrets"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 155
+    title: "IAM role permissions incorrectly configured"
+    category: "Security and secrets"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 156
+    title: "Unauthorized SSH access"
+    category: "Security and secrets"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 157
+    title: "Container image vulnerabilities"
+    category: "Security and secrets"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 158
+    title: "Expired service account credentials"
+    category: "Security and secrets"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 159
+    title: "TLS certificate renewal failure"
+    category: "Security and secrets"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 160
+    title: "Excessive IAM permissions"
+    category: "Security and secrets"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 161
+    title: "Traffic suddenly increases 10x — application overload"
+    category: "Real-world SRE incidents"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: NOT_VERIFIED
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 162
+    title: "Deployment introduces memory leak — gradual outage"
+    category: "Real-world SRE incidents"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: NOT_VERIFIED
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 163
+    title: "Database becomes slow during peak traffic — API latency"
+    category: "Real-world SRE incidents"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: NOT_VERIFIED
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 164
+    title: "DNS failure across multiple services — service unavailable"
+    category: "Real-world SRE incidents"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: NOT_VERIFIED
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 165
+    title: "Kubernetes nodes crash simultaneously — application downtime"
+    category: "Real-world SRE incidents"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: NOT_VERIFIED
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 166
+    title: "New release causes 50% HTTP 500 errors — partial outage"
+    category: "Real-world SRE incidents"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: NOT_VERIFIED
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 167
+    title: "AWS region experiences disruption — regional outage"
+    category: "Real-world SRE incidents"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: NOT_VERIFIED
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 168
+    title: "Certificate expires during business hours — HTTPS unavailable"
+    category: "Real-world SRE incidents"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: NOT_VERIFIED
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 169
+    title: "Redis cache becomes unavailable — database overload"
+    category: "Real-world SRE incidents"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 170
+    title: "Kafka consumer lag increases dramatically — delayed processing"
+    category: "Real-world SRE incidents"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 171
+    title: "Message queue fills up — background jobs delayed"
+    category: "Real-world SRE incidents"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 172
+    title: "A bad configuration is deployed globally — multiple services affected"
+    category: "Real-world SRE incidents"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: NOT_VERIFIED
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 173
+    title: "Third-party API becomes unavailable — dependency failure"
+    category: "Real-world SRE incidents"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 174
+    title: "Retry storm overloads backend services — cascading failure"
+    category: "Real-world SRE incidents"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: NOT_VERIFIED
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 175
+    title: "Database connection pool is exhausted — application outage"
+    category: "Real-world SRE incidents"
+    policy_id: null
+    evidence_sources: ["Optional external integration not implemented"]
+    implementation_status: OPTIONAL_INTEGRATION
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "Optional external integration not implemented"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 176
+    title: "Disk fills due to excessive logs — server failure"
+    category: "Real-world SRE incidents"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: NOT_VERIFIED
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 177
+    title: "Autoscaling fails during traffic spike — capacity shortage"
+    category: "Real-world SRE incidents"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: NOT_VERIFIED
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 178
+    title: "Rolling deployment leaves mixed versions — compatibility issues"
+    category: "Real-world SRE incidents"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: NOT_VERIFIED
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 179
+    title: "Kubernetes cluster loses etcd quorum — control plane failure"
+    category: "Real-world SRE incidents"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: NOT_VERIFIED
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."
+  - issue_id: 180
+    title: "Backup restoration fails during disaster recovery — extended recovery time"
+    category: "Real-world SRE incidents"
+    policy_id: null
+    evidence_sources: ["No dedicated integration"]
+    implementation_status: NOT_VERIFIED
+    required_permissions: "No project collector permission has been validated"
+    required_integration: "No dedicated integration"
+    unit_test_reference: null
+    integration_test_reference: null
+    live_validation_status: NOT_RUN
+    remediation_procedure: "No validated procedure; follow the service owner's approved incident/change process"
+    known_limitations: "No formal policy catalogue entry; coverage is partial or unverified and no real production environment was tested."

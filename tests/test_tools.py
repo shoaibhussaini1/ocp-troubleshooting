@@ -48,11 +48,81 @@ def test_diagnose_pod_uses_previous_logs_and_redacts(fake_env):
     assert any("--previous" in c for c in fake_env["calls"]())
 
 
+def test_oom_recommendation_names_only_the_oomkilled_container(fake_env):
+    import copy
+    import json
+    from conftest import CRASH_POD
+
+    pod = copy.deepcopy(CRASH_POD)
+    pod["spec"]["containers"].append({"name": "sidecar", "resources": {"limits": {"memory": "2Gi"}}})
+    pod["status"]["containerStatuses"].append({
+        "name": "sidecar", "restartCount": 1,
+        "lastState": {"terminated": {"reason": "Error", "exitCode": 137}},
+    })
+    rules_file = fake_env["tmp"] / "rules.json"
+    rules = json.loads(rules_file.read_text())
+    next(rule for rule in rules if "get pod api-7d9f-abcde -n shop" in " ".join(rule["match"]))["stdout"] = json.dumps(pod)
+    rules_file.write_text(json.dumps(rules))
+
+    evidence, fixes, _ = fake_env["server"]._pod_evidence(
+        fake_env["server"].cluster("dev-qa"), "shop", "api-7d9f-abcde")
+    assert any("last exit of api" in line for line in evidence)
+    assert any("last exit of sidecar: Error code=137" in line for line in evidence)
+    assert len(fixes) == 1 and "OOMKilled container api" in fixes[0]
+    assert "sidecar" not in fixes[0] and "->" not in fixes[0]
+
+
 def test_diagnose_workload_drills_into_first_bad_pod(fake_env):
     out = fake_env["server"].diagnose_workload("dev-qa", "shop", "api")
     assert "Deployment api: desired=2 ready=0" in out
     assert "Selector: app=api" in out
     assert "First broken pod deep-dive (api-7d9f-abcde)" in out
+
+
+def test_diagnose_application_builds_uid_backed_dependency_chain(fake_env):
+    import copy
+    import json
+    from conftest import CRASH_POD
+
+    rules_file = fake_env["tmp"] / "rules.json"
+    rules = json.loads(rules_file.read_text())
+    deployment = copy.deepcopy(next(rule for rule in rules if "get deployment api -n shop" in " ".join(rule["match"])) )
+    deployment_obj = json.loads(deployment["stdout"])
+    deployment_obj["metadata"]["uid"] = "deployment-uid"
+    deployment_obj["metadata"]["namespace"] = "shop"
+    deployment["stdout"] = json.dumps(deployment_obj)
+    next(rule for rule in rules if "get deployment api -n shop" in " ".join(rule["match"]))["stdout"] = deployment["stdout"]
+
+    pod = copy.deepcopy(CRASH_POD)
+    pod["metadata"]["uid"] = "pod-uid"
+    pod["metadata"]["labels"] = {"app": "api"}
+    pod["metadata"]["ownerReferences"] = [{"kind": "ReplicaSet", "name": "api-7d9f", "uid": "rs-uid"}]
+    pod["spec"]["volumes"] = [{"name": "data", "persistentVolumeClaim": {"claimName": "data"}}]
+    rules.extend([
+        {"match": ["get pods -n shop -l app=api --limit=100"], "stdout": json.dumps({"items": [pod]})},
+        {"match": ["get services -n shop --limit=100"], "stdout": json.dumps({"items": [
+            {"metadata": {"name": "api", "namespace": "shop", "uid": "svc-uid"},
+             "spec": {"selector": {"app": "api"}}}]})},
+        {"match": ["get routes -n shop --limit=100"], "stdout": json.dumps({"items": [
+            {"metadata": {"name": "api", "namespace": "shop", "uid": "route-uid"},
+             "spec": {"to": {"name": "api"}}}]})},
+        {"match": ["get replicasets -n shop -l app=api --limit=100"], "stdout": json.dumps({"items": [
+            {"metadata": {"name": "api-7d9f", "namespace": "shop", "uid": "rs-uid",
+                           "ownerReferences": [{"kind": "Deployment", "uid": "deployment-uid"}]}}]})},
+        {"match": ["get pvc data -n shop"], "stdout": json.dumps({"metadata": {"name": "data", "namespace": "shop",
+                                                                     "uid": "pvc-uid"}, "spec": {"volumeName": "pv-data"}})},
+        {"match": ["get pv pv-data"], "stdout": json.dumps({"metadata": {"name": "pv-data", "uid": "pv-uid"},
+                                                                "spec": {"storageClassName": "fast"}})},
+    ])
+    rules_file.write_text(json.dumps(rules))
+
+    out = fake_env["server"].diagnose_application("dev-qa", "shop", "api")
+    assert "Deployment shop/api --owns--> ReplicaSet shop/api-7d9f" in out
+    assert "ReplicaSet shop/api-7d9f --owns--> Pod shop/api-7d9f-abcde" in out
+    assert "Service shop/api --selects--> Pod shop/api-7d9f-abcde" in out
+    assert "Pod shop/api-7d9f-abcde --mounts--> PersistentVolumeClaim shop/data" in out
+    assert "PersistentVolume shop/pv-data" not in out  # PV is cluster-scoped
+    assert "PersistentVolume pv-data --uses--> StorageClass fast" in out
 
 
 def test_check_route_finds_port_and_readiness_breaks(fake_env):

@@ -1,0 +1,65 @@
+schema_version: 1
+catalogue_status: INITIAL_INDEX
+handbook_issue_ids_used: false
+description: Additional OpenShift and middleware issue areas requested by the owner. This index is separate from the handbook-180 mapping; entries are not implemented policies unless explicitly marked.
+issues:
+  - issue_key: openshift.cluster_operator_degraded
+    domain: OpenShift platform
+    status: PARTIAL
+    evidence: [ClusterOperator conditions, operator workload state where available]
+    limitation: Current code summarizes conditions; full dependency and controller diagnosis is incomplete.
+  - issue_key: openshift.machine_config_pool_stalled
+    domain: OpenShift platform
+    status: NOT_VERIFIED
+    evidence: []
+    limitation: MachineConfigPool and MachineConfigDaemon diagnostics are not implemented.
+  - issue_key: openshift.etcd_quorum_or_latency
+    domain: OpenShift control plane
+    status: NOT_VERIFIED
+    evidence: []
+    limitation: Etcd member, quorum, disk latency, and database size checks are not implemented.
+  - issue_key: openshift.scc_admission_denied
+    domain: OpenShift security
+    status: NOT_VERIFIED
+    evidence: []
+    limitation: No dedicated SCC admission analyzer; never retrieve Secret data.
+  - issue_key: openshift.network_policy_denies_dependency
+    domain: OpenShift networking
+    status: RUNBOOK_ONLY
+    evidence: [sanitized policy metadata, authorized flow telemetry]
+    limitation: The server does not currently analyze flow records or prove a policy caused a timeout.
+  - issue_key: openshift.route_service_endpoint_chain
+    domain: OpenShift networking
+    status: PARTIAL
+    evidence: [Route, Service, Endpoints, selected Pods]
+    limitation: No DNS, TLS probe, EndpointSlice, or NetworkPolicy flow validation.
+  - issue_key: middleware.kafka_partition_or_lag
+    domain: Kafka / AMQ Streams
+    status: OPTIONAL_INTEGRATION
+    evidence: []
+    limitation: No Kafka metrics or admin adapter is implemented.
+  - issue_key: middleware.kafka_connect_task_failure
+    domain: Kafka Connect
+    status: OPTIONAL_INTEGRATION
+    evidence: []
+    limitation: No connector API client; connector mutation is prohibited.
+  - issue_key: middleware.schema_registry_unavailable_or_incompatible
+    domain: Schema Registry
+    status: OPTIONAL_INTEGRATION
+    evidence: []
+    limitation: No Registry adapter; schema registration is prohibited.
+  - issue_key: middleware.mongodb_replica_or_connection_pressure
+    domain: MongoDB
+    status: OPTIONAL_INTEGRATION
+    evidence: []
+    limitation: No MongoDB metadata adapter; credentials are not requested.
+  - issue_key: middleware.oracle_listener_privilege_or_capacity
+    domain: Oracle Database
+    status: OPTIONAL_INTEGRATION
+    evidence: []
+    limitation: No Oracle adapter; database writes and session termination are prohibited.
+  - issue_key: middleware.redis_availability_or_connection_pressure
+    domain: Redis
+    status: OPTIONAL_INTEGRATION
+    evidence: []
+    limitation: No Redis adapter is implemented.

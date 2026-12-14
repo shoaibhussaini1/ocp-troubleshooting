@@ -21,7 +21,8 @@ def test_stdio_roundtrip(fake_env):
                 await s.initialize()
                 tools = await s.list_tools()
                 names = {t.name for t in tools.tools}
-                assert {"cluster_health", "diagnose_pod", "check_route", "list_alerts", "diagnose_alert"} <= names
+                assert {"cluster_health", "diagnose_pod", "diagnose_application", "check_route",
+                        "list_alerts", "diagnose_alert"} <= names
                 res = await s.call_tool("find_unhealthy_pods", {"cluster_name": "dev-qa", "namespace": "shop"})
                 text = res.content[0].text
                 assert "CrashLoopBackOff" in text

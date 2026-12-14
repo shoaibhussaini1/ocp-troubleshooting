@@ -1,0 +1,60 @@
+schema_version: 1
+catalogue_status: PARTIAL
+engine_status: NOT_IMPLEMENTED
+description: >-
+  Descriptive machine-readable registry of diagnostic behaviors that currently have executable
+  code. Entries marked PARTIAL are not a general policy engine and do not imply comprehensive coverage.
+policies:
+  - policy_id: OCP.POD.OOM_ATTRIBUTION
+    category: workloads
+    implementation_status: PARTIAL
+    implementation: src/ocp_troubleshooter/server.py::_pod_evidence
+    resource_kinds: [Pod]
+    versions: Kubernetes core/v1 Pod status; OpenShift compatibility range not live-validated
+    required_evidence: [exact_container_status, termination_reason, pod_identity]
+    optional_evidence: [historical_container_memory, container_limit, node_memory_pressure, runtime_configuration]
+    required_permissions: [get pods, get events]
+    detection_conditions: [last_termination_reason_equals_OOMKilled]
+    thresholds: null
+    minimum_observation_duration: null
+    severity_rules: >-
+      The current analyzer reports OOM evidence but does not calculate a production severity or blast radius.
+    confidence_rules: >-
+      Direct OOMKilled termination reason is stronger evidence than exit code 137; no reason means no OOM claim.
+    dependency_relationships: [Pod.ownerReferences]
+    diagnostic_procedure: runbooks/oomkilled.md
+    remediation_guidance: >-
+      Investigation only unless exact container identity, historical demand, configured limit, node pressure,
+      and runtime constraints are available. No fixed multiplier or automatic change.
+    justification: >-
+      A quantified limit proposal without workload demand and node/runtime context can worsen contention.
+    validation_procedure: compare the same container's termination status, historical demand, node evidence,
+      and post-change recovery observations.
+    rollback_guidance: authorized operator restores the previous deployment manifest through change control.
+    test_fixtures: tests/test_tools.py::test_diagnose_pod_uses_previous_logs_and_redacts; tests/test_tools.py::test_oom_recommendation_names_only_the_oomkilled_container
+    known_limitations: Historical demand and runtime-specific memory analysis are not implemented.
+    registration_status: DOCUMENTED_ONLY
+
+  - policy_id: OCP.APP.UID_DEPENDENCY_GRAPH
+    category: dependency_discovery
+    implementation_status: PARTIAL
+    implementation: src/ocp_troubleshooter/dependencies.py::build_dependency_graph
+    resource_kinds: [Deployment, ReplicaSet, DeploymentConfig, ReplicationController, Pod, Service, Route, PersistentVolumeClaim, PersistentVolume, Node]
+    versions: Kubernetes API metadata/spec fields; API version compatibility not live-validated
+    required_evidence: [owner_reference_uids, workload_uid, pod_labels, service_selector]
+    optional_evidence: [route_target, pod_node_name, pvc_volume_name, pv_storage_class]
+    required_permissions: [get deployments, get replicasets, get pods, get services, get routes, get pvc, get pv]
+    detection_conditions: [relationship_emitted_only_from_matching_owner_uid_or_observed_selector]
+    thresholds: null
+    minimum_observation_duration: null
+    severity_rules: Not applicable; this analyzer emits observed relationships rather than health findings.
+    confidence_rules: UID-backed ownership is direct; selector and spec references show configured relationships only.
+    dependency_relationships: [Deployment->ReplicaSet, ReplicaSet->Pod, Service->Pod, Route->Service, Pod->PVC, PVC->PV, PV->StorageClass, Pod->Node]
+    diagnostic_procedure: MCP tool diagnose_application; see runbooks/dependency-correlation.md
+    remediation_guidance: No changes proposed by graph discovery alone.
+    justification: Name-prefix matching can falsely associate unrelated workloads; owner edges use UIDs.
+    validation_procedure: fixture tests verify owner UID and selector relationships and reject unrelated owners.
+    rollback_guidance: Read-only; no rollback action.
+    test_fixtures: tests/test_dependencies.py; tests/test_tools.py::test_diagnose_application_builds_uid_backed_dependency_chain
+    known_limitations: No middleware inventory, endpoint flow evidence, or cross-layer root-cause scoring.
+    registration_status: DOCUMENTED_ONLY

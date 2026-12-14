@@ -1,14 +1,16 @@
 # Alert triage on OpenShift
 
+**Last reviewed:** 2026-12-13
+
 How to work through firing alerts quickly, and what access you need.
 
-## Scope: critical and high only
-We act on **critical** and **high** alerts. Medium, low, warning and info alerts are counted but not shown
-(the `settings.alert_severities` list in `config/clusters.yaml`). Look at a lower alert only when it
-explains a critical/high one, e.g. a warning `KubeQuotaFullyUsed` behind a critical app-down alert.
+## Scope: critical/high priority with warning coverage
+Critical and high findings are ranked first. Actionable **warning** alerts are included by default
+because OpenShift built-ins commonly use warning. Medium, low and info alerts are counted in a summary;
+they can be requested with `list_alerts severity=all`. Absence of critical alerts does not establish health.
 
 ## Flow (tools in `ocp-troubleshooter`)
-1. `list_alerts cluster=<c>`: critical/high alerts firing, grouped by name, most severe first. Silenced or inhibited alerts are hidden.
+1. `resolve_alerts cluster=<c>`: grouped critical/high/warning issues with evidence and justified next steps. Suppression status is included when Alertmanager is readable.
 2. **Find the root alert before chasing symptoms.** One fault often fires many alerts:
    | If you see... | ...these are usually symptoms of it |
    |---|---|
@@ -17,10 +19,11 @@ explains a critical/high one, e.g. a warning `KubeQuotaFullyUsed` behind a criti
    | `KubeQuotaFullyUsed` in a namespace | `KubeDeploymentReplicasMismatch`, `KubeHpaReplicasMismatch` in that namespace |
    | `etcd*` / `KubeAPIErrorBudgetBurn` | almost anything; escalate first |
    | `NodeFilesystemAlmostOutOfSpace` | evictions, `KubePodNotReady` on that node |
-3. `diagnose_alert cluster=<c> alertname=<A> [namespace=<ns>]` for the root candidates. You get the rule (PromQL,
+3. `diagnose_alert cluster=<c> alertname=<A> [namespace=<ns>]` for a root candidate. You get the rule (PromQL,
    `for:`, Red Hat runbook link), what the expression returns now, 24h history, the affected pod/workload/node/PVC
    state, and our playbook.
-4. Fix it. Humans make prod changes through the change process / GitOps.
+4. Use the linked runbook and collect missing evidence. The troubleshooting MCP remains read-only;
+   authorized operators make production changes through the change process / GitOps.
 5. Weekly: `alert_noise_report hours=168` lists the alerts that fire all the time or flap. Fix, tune or delete those rules.
    Silencing without an owner and an end date only hides the problem.
 

@@ -51,7 +51,6 @@ settings:
   default_log_tail: 150
   oc_timeout_seconds: 45
   audit_log: ~/.ocp-mcp/audit.log   # every oc command the AI runs, one JSON line each
-  # Alerts the tools concentrate on. Medium/low/warning/info are ignored (only counted).
-  # NOTE: OpenShift's built-in alerts use critical / warning / info - there is no "high".
-  # Add "warning" here to also see e.g. KubePodCrashLooping, KubeDeploymentReplicasMismatch.
-  alert_severities: [critical, high]
+  # Critical/high are prioritized; warning remains actionable and is included by default.
+  # OpenShift built-ins commonly use critical / warning / info.
+  alert_severities: [critical, high, warning]

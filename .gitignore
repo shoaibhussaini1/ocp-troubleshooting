@@ -8,6 +8,8 @@
 # local tooling
 .venv/
 bin/
+!tests/bin/
+!tests/bin/fake_oc.py
 __pycache__/
 *.pyc
 .pytest_cache/

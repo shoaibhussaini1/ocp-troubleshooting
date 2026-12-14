@@ -6,7 +6,7 @@ The `FailedScheduling` event message explains why the scheduler refused, for exa
 
 | Message | Cause | Fix |
 |---|---|---|
-| `Insufficient cpu/memory` | Requests too big for any node's free capacity | Lower requests, or the cluster needs more/larger workers |
+| `Insufficient cpu/memory` | No candidate node currently fits the pod's requests and other constraints | Compare historical workload demand and allocatable capacity; owners may right-size requests or plan capacity through review |
 | `untolerated taint` | Pod has no toleration for infra/master/dedicated nodes | Add the toleration or fix the nodeSelector |
 | `didn't match Pod's node affinity/selector` | nodeSelector label not on any node | Fix the selector or label the nodes |
 | `volume node affinity conflict` | PVC bound to a zone with no free node | Check PV zone vs node zones |

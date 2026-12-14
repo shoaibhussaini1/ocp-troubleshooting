@@ -5,7 +5,7 @@ The container starts, exits, and kubelet keeps restarting it with growing back-o
 ## Evidence to collect (tool: diagnose_pod)
 - Exit code of the **last** termination:
   - `1` / other non-zero: application error, read the previous logs
-  - `137`: SIGKILL, usually OOMKilled (see `oomkilled` runbook) or a failing liveness probe
+  - `137`: SIGKILL. Confirm `reason=OOMKilled` and node/event evidence; exit 137 alone is not proof of OOM.
   - `143`: SIGTERM, often a liveness probe killing a slow-starting app
   - `127` / `126`: command not found / not executable (bad image entrypoint or args)
 - Previous container logs (`get_pod_logs previous=true`): the stack trace is almost always in the last 20 lines.
