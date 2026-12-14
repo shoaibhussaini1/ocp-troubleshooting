@@ -1,0 +1,30 @@
+# Mirrors .gitlab-ci.yml: runs on every PR and on the default branch.
+name: test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -q -r requirements-dev.txt
+      - name: Validate config files
+        run: |
+          python -c "import tomllib,glob; [tomllib.load(open(f,'rb')) for f in glob.glob('config/*.toml')]"
+          python -c "import json; [json.load(open(f)) for f in ['.devin/config.json']]"
+          PYTHONPATH=src python -c "from ocp_troubleshooter.config import load_config; print(load_config().clusters.keys())"
+      - run: python -m pytest -q
+      - name: Token budget
+        run: python scripts/token_budget.py

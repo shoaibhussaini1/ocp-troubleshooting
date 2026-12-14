@@ -166,6 +166,9 @@ scripts/doctor.py              health check of a teammate's setup
 AGENTS.md                      rules the assistants follow
 .devin/config.json             Devin tool permissions (allow / ask / deny)
 tests/                         pytest with a fake `oc`: tools, safety rules, scripts, real stdio round-trip
+.gitlab-ci.yml                 CI for GitLab merge requests
+.github/workflows/test.yml     same checks for GitHub Actions
+Jenkinsfile                    same checks for Jenkins (Docker agent)
 ```
 
 ## Contributing
@@ -178,7 +181,16 @@ tests/                         pytest with a fake `oc`: tools, safety rules, scr
   If a pod problem should point to it, add it to `HINTS` in `analyzers.py`.
 - **New tool**: add a function with `@tool` in `server.py`. Call `oc().run/json` only with read verbs;
   validate every user-supplied name with `valid_name` / `valid_namespace` / `valid_kind`; add a fixture-based test.
-- Run `pip install -r requirements-dev.txt && python -m pytest -q` before opening an MR.
+- Run `pip install -r requirements-dev.txt && python -m pytest -q` before opening an MR/PR.
+- **Windows**: the tests run `tests/bin/fake_oc.py` directly, which relies on its `#!` line, so on plain Windows many
+  tests fail with `WinError 193`. Run the suite in WSL (with a Linux distribution installed) or rely on CI.
+
+## CI
+
+`.gitlab-ci.yml`, `.github/workflows/test.yml` and `Jenkinsfile` run the same steps on Python 3.12: install
+`requirements-dev.txt`, validate `config/*.toml`, `.devin/config.json` and `config/clusters.yaml`, run
+`python -m pytest -q`, then print the per-request token cost (`scripts/token_budget.py`). If runners can't reach
+pypi.org, set `PIP_INDEX_URL` to your mirror. Keep the three files in step when you change a check.
 
 ## Troubleshooting the setup
 
